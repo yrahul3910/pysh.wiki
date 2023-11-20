@@ -4,6 +4,8 @@
 
 ### macOS
 
+On macOS, you might also need XCode Command Line Tools. Use `xcode-select --install` to install them.
+
 ```sh
 ./bootstrap.sh
 ./b2 install --with-program_options --with-regex
