@@ -65,6 +65,18 @@ print(type(f), f)
 
 While the output from `stdout` is returned, you can also access the return code and `stderr` of the process you just ran. Note that this will be overwritten each time you run a new command. These are exposed in two variables: `STDERR` and `EXIT_CODE`. As expected, if you try using a formatter that cannot be cast to, a `TypeError` will be raised.
 
+## Attributes
+
+*Attributes* are ways to change the behavior of the command call itself. As of now, there is only one attribute: *async*. Suppose you have a long-running process. You don't want the rest of your code to be blocked waiting for it. This is where async mode comes in. In its most basic form, it can be used as follows:
+
+```
+$a`long_process`
+```
+
+**Important:** Because this is essentially *dispatching* `long_process`, you can no longer access its output or return code. If you try accessing either, you will get `None`.
+
+Attributes use a `$` syntax, followed by the list of single-letter attributes. The attribute list is *always* at the end of the formatting expression, as we will see in the next section.
+
 ## Advanced formatters
 
 A specific use case that is explicitly not supported is formatted expressions in a list or dict comprehensions. Instead, use an advanced formatter. Here's an example. We'll create three files:
@@ -96,3 +108,11 @@ print(files)
 ```
 
 Anything after the colon, till the backtick, is used as a casting expression. Note that this means you could use any callable as a formatter here: classes with a constructor that takes one argument, a class with a `__call__` method that takes one argument, or a function that takes one argument.
+
+There is one exception to this casting rule, and that is with attributes. If you use attributes, anything after the colon, but till the `$` sign, is used as the casting expression. Let's look at an example:
+
+```
+my_obj.get_dict().items().foreach(idx, (key, val))$a`long_process {val}`
+```
+
+Here, we have a `my_obj` object that has a `get_dict()` method, which returns a dictionary. On this, we call `.items().foreach`, so that we have can iterate over the items. We then dispatch a long-running process asynchronously. Note that because you are dispatching asynchronously, while you *can* use a casting expression or assign the above expression to a variable, neither of those will have any effect, and will simply be ignored. You should think of the async attribute as a method of *dispatching* and forgetting about a process. As such, you will typically not use the async method unless you are sure. 
