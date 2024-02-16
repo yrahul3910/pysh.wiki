@@ -22,7 +22,7 @@ On Apple Silicon, the process is a little more involved. [This solution](https:/
 mkdir -p arm64 && cp stage/lib/*.dylib arm64
 
 # Build x86_64 libraries
-./b2 toolset=clang-darwin target-os=darwin architecture=x86 cxxflags="-arch x86_64" cflags="-arch x86_64" linkflags="-arch x86_64" abi=sysv binary-format=mach-o -a --with-program_libraries --with-regex
+./b2 toolset=clang-darwin target-os=darwin architecture=x86 cxxflags="-arch x86_64" cflags="-arch x86_64" linkflags="-arch x86_64" abi=sysv binary-format=mach-o -a --with-program_options --with-regex
 mkdir x86_64 && cp stage/lib/*.dylib x86_64
 mkdir universal
 
