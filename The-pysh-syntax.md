@@ -11,7 +11,7 @@ The fundamental extension in Pysh is a *formatted expression*. A formatted expre
 And we'll write the following, in `test.pysh`:
 
 ```
-f = list`cat file.txt`
+f =`cat file.txt`
 print(type(f), f)
 ```
 
