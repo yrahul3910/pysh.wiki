@@ -16,6 +16,10 @@ On macOS, you might also need XCode Command Line Tools. Use `xcode-select --inst
 On Apple Silicon, the process is a little more involved. [This solution](https://stackoverflow.com/a/69924892/2713263) builds universal libraries for Apple Silicon devices:
 
 ```sh
+# Clean up any prior builds
+rm -rf arm64 x86_64 universal stage bin.v2
+rm -f b2 project-config*
+
 # Build arm libraries
 ./bootstrap.sh cxxflags="-arch x86_64 -arch arm64" cflags="-arch x86_64 -arch arm64" linkflags="-arch x86_64 -arch arm64"
 ./b2 toolset=clang-darwin target-os=darwin architecture=arm abi=aapcs cxxflags="-arch arm64" cflags="-arch arm64" linkflags="-arch arm64" -a --with-program_options --with-regex
