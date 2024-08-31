@@ -18,3 +18,5 @@ vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
   end,
 })
 ```
+
+This is, of course, not a perfect solution, and you will have a few false positives (especially with the `EXIT_CODE` and `STDERR` variables being identified as not defined). However, a lot of the functionality, such as go to definition, should work as normal.
