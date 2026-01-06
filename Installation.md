@@ -2,9 +2,15 @@
 
 ## Installing Boost
 
-### macOS
+### Using a package manager
 
-On macOS, you might also need XCode Command Line Tools. Use `xcode-select --install` to install them.
+The easiest way to set up Boost is using your [package manager](https://www.boost.org/doc/user-guide/getting-started.html). Then, change the Boost include and lib dirs in `CMakeLists.txt`, and you're done
+
+### From source
+
+You can also install Boost from source.
+
+On macOS, you will need XCode Command Line Tools. Use `xcode-select --install` to install them. 
 
 ```sh
 ./bootstrap.sh
